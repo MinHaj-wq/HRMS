@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Automation & Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar hidden" id="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-gem"></i>
+                <span>Human Resource AI</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <!-- Injected by JS based on role -->
+            </ul>
+            <div class="user-profile">
+                <div class="avatar" id="avatarIcon">HR</div>
+                <div class="user-info">
+                    <p class="name" id="userNameDisplay">HR Admin</p>
+                    <p class="role" id="userRoleDisplay">Administrator</p>
+                </div>
+                <button id="logoutBtn" class="icon-btn"><i class="fa-solid fa-sign-out-alt"></i></button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="topbar hidden" id="topbar">
+                <div class="page-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search across system...">
+                    </div>
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="badge">3</span></button>
+                </div>
+            </header>
+
+            <!-- Views -->
+            <div class="view-container" id="viewContainer">
+
+                <!-- Login / Role Selector View -->
+                <section id="loginView" class="view active center-view">
+                    <div class="login-card glass" style="width: 100%; max-width: 400px; padding: 40px;">
+                        <div class="logo-large" style="margin-bottom: 30px;">
+                            <i class="fa-solid fa-gem"
+                                style="font-size: 3rem; color: var(--primary); margin-bottom: 10px;"></i>
+                            <h2 style="font-size: 1.5rem;">Human Resource AI</h2>
+                            <p class="text-sm text-dim mt-2">Sign in to your account</p>
+                        </div>
+
+                        <form id="loginForm" onsubmit="app.handleLogin(event)">
+                            <div class="form-group">
+                                <label style="text-align: left; display: block;">Email Address</label>
+                                <div class="search-bar"
+                                    style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--border);">
+                                    <i class="fa-solid fa-envelope" style="color: var(--text-dim);"></i>
+                                    <input type="email" id="loginEmail" placeholder="e.g. employee@hr.local" required
+                                        style="padding-left: 10px;">
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <label style="text-align: left; display: block;">Password</label>
+                                <div class="search-bar"
+                                    style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--border);">
+                                    <i class="fa-solid fa-lock" style="color: var(--text-dim);"></i>
+                                    <input type="password" id="loginPassword" placeholder="••••••••" required
+                                        style="padding-left: 10px;">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary mt-4"
+                                style="width: 100%; padding: 12px; font-size: 1rem;" id="loginBtn">
+                                Sign In <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </form>
+
+                        <div class="mt-4" style="font-size: 0.8rem; color: var(--text-dim);">
+                            <p>Demo Accounts:</p>
+                            <p>employee@hr.local | manager@hr.local</p>
+                            <p>hr@hr.local | recruiter@hr.local</p>
+                            <p>(Password: password123)</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dashboard View -->
+                <section id="dashboardView" class="view hidden">
+                    <div class="stats-grid" id="dashboardStats">
+                        <!-- Stats injected dynamically -->
+                    </div>
+                    <div class="dashboard-content">
+                        <div class="panel glass">
+                            <div class="panel-header">
+                                <h3>Pending Approvals</h3>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table" id="approvalsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Req ID</th>
+                                            <th>Position</th>
+                                            <th>Department</th>
+                                            <th>Level</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Injected by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Create Requisition View -->
+                <section id="createReqView" class="view hidden">
+                    <div class="panel glass form-panel">
+                        <div class="panel-header">
+                            <h3>Create Job Requisition</h3>
+                        </div>
+                        <form id="reqForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Position Title</label>
+                                    <input type="text" id="reqTitle" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Department</label>
+                                    <select id="reqDept" required>
+                                        <option value="Engineering">Engineering</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Sales">Sales</option>
+                                        <option value="Finance">Finance</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Grade / Level</label>
+                                    <select id="reqGrade" required>
+                                        <option value="L1">L1 - Entry</option>
+                                        <option value="L2">L2 - Mid</option>
+                                        <option value="L3">L3 - Senior</option>
+                                        <option value="L4">L4 - Staff</option>
+                                        <option value="L5">L5 - Principal</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Budget (CTC Range)</label>
+                                    <input type="text" id="reqBudget" placeholder="$80,000 - $120,000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" id="reqLocation" value="Remote" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Justification</label>
+                                    <textarea id="reqJustification" rows="3" required></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary"
+                                    onclick="app.showDashboard()">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Submit for Approval</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ATS Pipeline View -->
+                <section id="atsView" class="view hidden">
+                    <div class="kanban-board">
+                        <div class="kanban-column" id="col-applied">
+                            <div class="column-header">
+                                <h3>Applied <span class="count">0</span></h3>
+                            </div>
+                            <div class="kanban-cards"></div>
+                        </div>
+                        <div class="kanban-column" id="col-shortlisted">
+                            <div class="column-header">
+                                <h3>Shortlisted <span class="count">0</span></h3>
+                            </div>
+                            <div class="kanban-cards"></div>
+                        </div>
+                        <div class="kanban-column" id="col-interview">
+                            <div class="column-header">
+                                <h3>Interviews <span class="count">0</span></h3>
+                            </div>
+                            <div class="kanban-cards"></div>
+                        </div>
+                        <div class="kanban-column" id="col-selected">
+                            <div class="column-header">
+                                <h3>Selected <span class="count">0</span></h3>
+                            </div>
+                            <div class="kanban-cards"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Requisition Detail/Approval View -->
+                <section id="reqDetailView" class="view hidden">
+                    <div class="panel glass">
+                        <div class="panel-header header-flex">
+                            <div>
+                                <h3 id="detailReqTitle">Senior Frontend Engineer</h3>
+                                <p class="text-sm text-dim" id="detailReqId">REQ-2026-001 • Engineering</p>
+                            </div>
+                            <div id="detailReqStatus" class="status-badge pending">L1 Approval Pending</div>
+                        </div>
+                        <div class="detail-grid" id="detailReqContent">
+                            <!-- Details injected by JS -->
+                        </div>
+
+                        <div class="approval-timeline mt-4" id="approvalTimeline">
+                            <!-- Timeline injected by JS -->
+                        </div>
+
+                        <div class="form-actions mt-4" id="approvalActions">
+                            <button class="btn btn-danger" onclick="app.processApproval('reject')">Reject</button>
+                            <button class="btn btn-success" onclick="app.processApproval('approve')">Approve</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Onboarding Dashboard View -->
+                <section id="onboardingView" class="view hidden">
+                    <div class="panel glass">
+                        <div class="panel-header">
+                            <h3>Welcome to Human Resource AI!</h3>
+                            <p class="text-sm text-dim mt-2">Complete your onboarding checklist to get started.</p>
+                        </div>
+                        <div class="detail-grid">
+                            <div class="onboarding-progress">
+                                <h4>Overall Progress</h4>
+                                <div class="progress-bar-bg mt-2">
+                                    <div class="progress-bar-fill" style="width: 33%"></div>
+                                </div>
+                                <p class="text-sm text-dim mt-2">1 of 3 tasks completed</p>
+                            </div>
+                        </div>
+                        <div class="table-container mt-4">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Task</th>
+                                        <th>Department</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="onboardingTasksList">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- New Document Upload Section -->
+                    <div class="panel glass mt-4">
+                        <div class="panel-header header-flex">
+                            <h3>Upload Onboarding Documents</h3>
+                        </div>
+                        <form id="docUploadForm" class="p-4" onsubmit="app.handleDocumentUpload(event)">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Document Type</label>
+                                    <select id="docType" required>
+                                        <option value="Resume">Resume / CV</option>
+                                        <option value="10th Marks Card">10th Marks Card</option>
+                                        <option value="12th Marks Card">12th Marks Card</option>
+                                        <option value="Degree Certificate">Degree Certificate</option>
+                                        <option value="ID Proof">ID Proof (Aadhar/PAN)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Upload Document File</label>
+                                    <input type="file" id="docFile" required>
+                                </div>
+                            </div>
+                            <div class="form-actions border-top-0 pt-0">
+                                <button type="submit" class="btn btn-primary">Submit Document</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel glass mt-4">
+                        <div class="panel-header">
+                            <h3>My Submitted Documents</h3>
+                        </div>
+                        <div class="table-container mt-4">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Document Type</th>
+                                        <th>Reference</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="myDocsList">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Leave Management View -->
+                <section id="leaveView" class="view hidden">
+                    <div class="stats-grid" id="leaveBalances">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <div class="panel glass mt-4">
+                        <div class="panel-header header-flex">
+                            <h3>Apply for Leave</h3>
+                        </div>
+                        <form id="leaveForm" class="p-4">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Leave Type</label>
+                                    <select id="leaveType" required>
+                                        <option value="Annual">Annual Leave</option>
+                                        <option value="Sick">Sick Leave</option>
+                                        <option value="Casual">Casual Leave</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="date" id="leaveStart" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="date" id="leaveEnd" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Reason</label>
+                                    <textarea id="leaveReason" rows="2" required></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions border-top-0 pt-0">
+                                <button type="submit" class="btn btn-primary">Submit Request</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel glass mt-4">
+                        <div class="panel-header">
+                            <h3>Leave History & Approvals</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table" id="leaveTable">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Duration</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th class="action-col hidden">Manager Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Performance Management View -->
+                <section id="performanceView" class="view hidden">
+                    <div class="panel glass" id="employeeGoalsPanel">
+                        <div class="panel-header header-flex">
+                            <h3>My Goals & KRAs</h3>
+                            <button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Goal</button>
+                        </div>
+                        <div class="table-container mt-4">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Goal Description</th>
+                                        <th>Category</th>
+                                        <th>Target Date</th>
+                                        <th>Progress</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="goalsTableBody">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel glass mt-4" id="managerAppraisalsPanel" style="display: none;">
+                        <div class="panel-header">
+                            <h3>Team Performance Appraisals</h3>
+                        </div>
+                        <div class="table-container mt-4">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Role</th>
+                                        <th>Review Period</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="appraisalsTableBody">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Learning Management System View -->
+                <section id="lmsView" class="view hidden">
+                    <div class="panel glass">
+                        <div class="panel-header">
+                            <h3>My Learning</h3>
+                            <p class="text-sm text-dim mt-2">Track your assigned courses and certifications.</p>
+                        </div>
+                        <div class="role-grid mt-4" id="myCoursesGrid">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <div class="panel glass mt-4">
+                        <div class="panel-header header-flex">
+                            <h3>Course Catalog</h3>
+                            <div class="search-bar" style="width: 250px;">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" placeholder="Search courses...">
+                            </div>
+                        </div>
+                        <div class="table-container mt-4">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course Name</th>
+                                        <th>Category</th>
+                                        <th>Duration</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="courseCatalogBody">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HR Help Desk View -->
+                <section id="helpdeskView" class="view hidden">
+                    <div class="panel glass">
+                        <div class="panel-header header-flex">
+                            <div>
+                                <h3>HR Help Desk</h3>
+                                <p class="text-sm text-dim mt-2">Submit queries regarding HR policies, IT, or Payroll.
+                                </p>
+                            </div>
+                            <button class="btn btn-primary btn-sm"
+                                onclick="document.getElementById('ticketForm').classList.toggle('hidden')">
+                                <i class="fa-solid fa-plus"></i> New Ticket
+                            </button>
+                        </div>
+
+                        <!-- New Ticket Form (Hidden by default) -->
+                        <div id="ticketForm" class="hidden mt-4"
+                            style="padding: 20px; background: rgba(0,0,0,0.2); border-radius: var(--radius); border: 1px solid var(--border);">
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="ticketCategory" class="form-control">
+                                    <option value="Payroll">Payroll</option>
+                                    <option value="IT Support">IT Support</option>
+                                    <option value="HR Policy">HR Policy</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Issue Description</label>
+                                <textarea id="ticketDesc" class="form-control" rows="3"
+                                    placeholder="Describe your issue..."></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="app.submitTicket()">Submit Ticket</button>
+                        </div>
+                    </div>
+
+                    <div class="panel glass mt-4">
+                        <div class="panel-header">
+                            <h3>My Tickets</h3>
+                        </div>
+                        <div class="table-container mt-4">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ticket ID</th>
+                                        <th>Category</th>
+                                        <th>Description</th>
+                                        <th>Status</th>
+                                        <th class="admin-col hidden">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ticketsTableBody">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Data Administration View -->
+                <section id="adminView" class="view hidden">
+                    <div class="panel glass">
+                        <div class="panel-header header-flex">
+                            <h3>Employee Directory</h3>
+                            <div class="search-bar" style="width: 300px;">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" placeholder="Search employees...">
+                            </div>
+                        </div>
+                        <div class="table-container mt-4">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee ID</th>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Role</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="directoryTableBody">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel glass mt-4">
+                        <div class="panel-header">
+                            <h3>System Configuration</h3>
+                        </div>
+                        <div class="role-grid mt-4">
+                            <!-- Mock settings cards -->
+                            <div class="role-card" style="flex-direction: column; align-items: flex-start;">
+                                <div style="display:flex; align-items: center; gap: 15px;">
+                                    <div class="role-icon"
+                                        style="background: linear-gradient(135deg, #f59e0b, #d97706);"><i
+                                            class="fa-solid fa-shield-halved"></i></div>
+                                    <h4>RBAC Policies</h4>
+                                </div>
+                                <p class="text-sm text-dim mt-2" style="text-align: left;">Manage roles and permissions
+                                    mapping.</p>
+                                <button class="btn btn-secondary btn-sm mt-4">Configure</button>
+                            </div>
+                            <div class="role-card" style="flex-direction: column; align-items: flex-start;">
+                                <div style="display:flex; align-items: center; gap: 15px;">
+                                    <div class="role-icon"
+                                        style="background: linear-gradient(135deg, #10b981, #059669);"><i
+                                            class="fa-solid fa-calendar-days"></i></div>
+                                    <h4>Leave Policies</h4>
+                                </div>
+                                <p class="text-sm text-dim mt-2" style="text-align: left;">Configure national holidays
+                                    and leave accrual.</p>
+                                <button class="btn btn-secondary btn-sm mt-4">Configure</button>
+                            </div>
+                            <div class="role-card" style="flex-direction: column; align-items: flex-start;">
+                                <div style="display:flex; align-items: center; gap: 15px;">
+                                    <div class="role-icon"
+                                        style="background: linear-gradient(135deg, #3b82f6, #2563eb);"><i
+                                            class="fa-solid fa-sitemap"></i></div>
+                                    <h4>Organization Structure</h4>
+                                </div>
+                                <p class="text-sm text-dim mt-2" style="text-align: left;">Manage departments, grades,
+                                    and reporting lines.</p>
+                                <button class="btn btn-secondary btn-sm mt-4">Configure</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel glass mt-4">
+                        <div class="panel-header">
+                            <h3>Data Backups</h3>
+                            <p class="text-sm text-dim mt-2">Manage system backups and exports.</p>
+                        </div>
+                        <div class="p-4">
+                            <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Export All
+                                Data</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dedicated Document Verification View -->
+                <section id="verificationView" class="view hidden">
+                    <div class="panel glass">
+                        <div class="panel-header"
+                            style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <h3>Onboarding Document Verification</h3>
+                                <p class="text-sm text-dim mt-2" id="verificationQueueDesc">Review pending documents
+                                    awaiting your approval.</p>
+                            </div>
+                            <button class="btn btn-secondary" onclick="app.exportVerificationReport()"><i
+                                    class="fa-solid fa-file-csv"></i> Export Report</button>
+                        </div>
+                        <div class="table-container mt-4">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Employee Name</th>
+                                        <th>Document Type</th>
+                                        <th>File</th>
+                                        <th>Current Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="verificationQueueBody">
+                                    <!-- Injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span class="toast-message">Success!</span>
+    </div>
+
+    <!-- Verification Review Modal -->
+    <div id="verificationModal" class="modal hidden">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Review Auto-Mapped Document</h2>
+                <button class="btn-close"
+                    onclick="document.getElementById('verificationModal').classList.add('hidden');">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <!-- Left: Document Preview (Download Link for now) -->
+                <div class="doc-preview glass p-4" style="text-align: center;">
+                    <h3>Original Document</h3>
+                    <div style="font-size: 3rem; color: var(--primary); margin: 30px 0;">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <a href="#" id="modalDocLink" class="btn btn-primary" download><i class="fa-solid fa-download"></i>
+                        Download File to View</a>
+                    <p class="text-sm text-dim mt-2">File Types over 50MB may take a moment to download.</p>
+                </div>
+
+                <!-- Right: Auto-Mapped Form Fields -->
+                <div class="doc-form">
+                    <h3>Extracted Data</h3>
+                    <p class="text-sm text-dim mb-4">Review and correct the auto-mapped fields below.</p>
+                    <form id="verificationForm">
+                        <div id="dynamicFormFields" style="display: flex; flex-direction: column; gap: 15px;">
+                            <!-- Injected by JS based on JSON payload -->
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer"
+                style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                <button type="button" class="btn btn-danger" id="btnRejectModal">Reject</button>
+                <button type="button" class="btn btn-success" id="btnApproveModal">Save & Approve</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

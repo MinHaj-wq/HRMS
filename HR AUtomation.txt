@@ -1,0 +1,240 @@
+Talent Acquisition & Talent Management Workflow Architecture
+1. PURPOSE
+This document defines the end-to-end business requirements for implementing a fully automated Talent Acquisition and Talent Management digital workflow within an integrated HRIS / ATS ecosystem.
+2. TALENT ACQUISITION WORKFLOW REQUIREMENTS
+Process Flow:
+Requisition → Approvals → HR Validation → Posting → Screening → Interviews → Selection → Fitment Approval → Offer Rollout → Acceptance
+2.1 Requisition Creation
+Actor: Hiring Manager
+System Requirements:
+Input fields:
+Position title
+Job description
+Budget
+Justification
+Location
+Grade / Level
+Reporting Manager
+System auto-generates Requisition ID
+Status: “Draft” → “Submitted for Approval”
+Editable until submission
+Audit trail enabled
+2.2 Multi-Level Approval Workflow
+Approval Levels:
+L1: Department Head / COO
+L2: Finance Head
+L3: HR Head
+System Requirements:
+L2 triggered only after L1 approval
+Budget validation
+Headcount validation
+Auto-notifications to approvers
+SLA tracking for pending approvals
+Approval / Rejection comments mandatory
+Escalation alerts for delays
+2.3 HR Verification
+Triggered after all approvals
+System Requirements:
+Requisition routed to HR
+HR validates:
+Job details
+Grade alignment
+Salary band
+Recruiter assignment
+Status update: “Under HR Review”
+2.4 Requisition Activation
+Once validated:
+Status changes to “Active”
+Requisition visible in ATS dashboard
+Eligible for job posting
+2.5 Job Posting
+Auto Posting To:
+External career portal
+Job boards
+Internal referral portal
+System Features:
+Template-based JD publishing
+Posting duration control
+Application deadline configuration
+2.6 Candidate Application Management
+System Requirements:
+Applications auto-flow into candidate pool
+Resume parsing
+Keyword-based filtering:
+Skills
+Role match
+Experience
+Education
+Classification tags:
+Match
+Partial Match
+Not Suitable
+Duplicate detection
+2.7 Shortlisting
+Actor: Recruiter
+System Requirements:
+Review ATS suggestions
+Manual override capability
+Status update:
+Shortlisted
+Rejected
+On Hold
+Bulk action capability
+2.8 HR Interview & Feedback
+Requirements:
+HR round scheduling
+Calendar integration
+Structured digital feedback form
+Rating system
+Mandatory feedback submission before status change
+2.9 Technical / Functional Round
+System Requirements:
+Panel selection
+Auto calendar blocking
+Interview reminders
+Feedback capture
+Decision recommendation field
+2.10 Final Round (Leadership / COO / DH)
+Requirements:
+Auto scheduling
+Reminder notifications
+Consolidated feedback view
+Panel recommendation submission
+2.11 Final Decision
+Status Options:
+Selected
+Rejected
+Recruiter updates status based on panel recommendation.
+2.12 Fitment Approval Workflow
+Triggered only if status = Selected.
+Approval Levels:
+L1: Department Head / COO
+L2: HR Head
+Validation Parameters:
+Budget
+Grade alignment
+Salary band compliance
+Deviation approval workflow required.
+2.13 Salary Calculator (CTC Engine)
+Auto Calculation:
+Fixed pay
+Variable pay
+Benefits
+Allowances
+Total CTC
+System must:
+Validate salary band limits
+Trigger alerts for exceptions
+2.14 Letter of Intent (LOI) Issuance
+Template-based LOI generation
+Auto population of salary components
+PDF generation
+Email trigger to candidate
+Status: “LOI Issued”
+2.15 LOI Acceptance
+Digital acceptance (email/portal)
+Timestamp recording
+Status: “LOI Accepted”
+2.16 Offer Letter Rollout
+Final salary confirmation
+Offer letter generation
+Version control
+Secure document sharing
+2.17 Offer Acceptance
+Digital acceptance workflow
+Document acknowledgment
+Status update: “Offer Accepted”
+Trigger onboarding workflow
+3. TALENT MANAGEMENT REQUIREMENTS
+3.1 Onboarding Module
+Requirements:
+Candidate-to-employee auto conversion
+Employee profile creation in HRIS
+Offer letter storage
+Documentation upload & verification
+Task assignment:
+IT provisioning
+Admin onboarding
+Payroll inclusion
+Onboarding checklist dashboard
+3.2 Separation / Offboarding
+Workflow:
+Resignation → Approval → Clearance → Settlement → Release Letters
+System Requirements:
+Digital resignation submission
+Multi-level approval workflow
+Exit interview capture
+Department clearance tracking
+Asset return logging
+Final settlement auto-calculation
+Relieving & experience letter auto-generation
+Digital release & archive
+3.3 Leave Management
+Requirements:
+Leave policy configuration
+National & Festival holiday setup
+Mandatory holiday configuration
+Leave application & approval workflow
+Real-time leave balance tracking
+Payroll integration for LOP calculation
+Carry forward rules
+3.4 Attendance Management
+Integration:
+Biometric devices
+Geolocation check-in
+Web check-in
+Features:
+Shift & roster management
+Overtime calculation
+Late / early log tracking
+Attendance regularization workflow
+Payroll sync
+3.5 Learning Management System (LMS)
+Requirements:
+Course creation & assignment
+E-learning modules
+Assessment engine
+Certification tracking
+Skill matrix reporting
+Training feedback capture
+Learning analytics dashboard
+3.6 Performance Management
+Requirements:
+Goal setting (KRA/KPI)
+Monthly reviews
+Mid-year & annual appraisals
+Competency evaluation
+Performance Improvement Plans (PIP)
+Appraisal outcome documentation
+Increment & reward linkage
+3.7 HR Help Desk
+Requirements:
+Ticket creation & categorization
+SLA tracking
+Knowledge base integration
+Escalation workflow
+Reporting dashboard
+3.8 Data Administration
+Requirements:
+Employee master data management
+Department / grade / designation configuration
+Compliance data storage
+Document repository
+Bulk upload functionality
+Validation rules
+Audit trails
+3.9 Role-Based Access Definition (RBAC)
+Requirements:
+Role creation:
+HR Admin
+Manager
+Employee
+Auditor
+Permission mapping per module
+View / Edit / Approve levels
+Data access restriction by:
+Location
+Department
+Grade
+Activity logs
+Security monitoring
